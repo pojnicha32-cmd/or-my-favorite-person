@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จดหมายถึงเธอ 💌</title>
+<style>
+/* เปลี่ยนสีได้ตรงนี้ */
+:root{--bg:#ffe4ec;--paper:#fffaf2;--pink:#ffb8cb;--accent:#d6487a;--text:#6b4250}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Mali,Itim,Tahoma,sans-serif;background:var(--bg);color:var(--text);text-align:center;padding:40px 16px}
+input{position:absolute;opacity:0}
+label{cursor:pointer;display:inline-block}
+input:focus-visible+label{outline:3px dashed var(--accent)}
+.env{font-size:130px;animation:bob 2s ease-in-out infinite}
+.card{max-width:440px;margin:0 auto;background:var(--paper);border:3px dashed var(--pink);border-radius:22px;padding:26px 20px;line-height:2}
+h1{font-size:1.4rem;color:var(--accent)}
+.photo{font-size:3rem;margin:16px 0}
+.btn{background:var(--accent);color:#fff;border-radius:99px;padding:8px 32px;font-weight:bold;font-size:1.2rem}
+#letter,#msg,.rain{display:none}
+#open:checked~#cover{display:none}
+#open:checked~#letter{display:block;animation:rise 1s ease}
+#hug:checked~#msg{display:block;font-size:1.3rem;font-weight:bold;margin-top:14px;animation:rise .5s}
+#open:checked~.rain.one,#letter #hug:checked~.rain{display:block}
+.rain i{position:fixed;bottom:-40px;font-style:normal;font-size:26px;pointer-events:none;animation:up 3s ease-in both}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+@keyframes up{to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+<input type="checkbox" id="open">
+<label for="open" id="cover">
+  <div class="env">💌</div>
+  <!-- แก้ชื่อแฟน -->
+  <p>ถึง ที่รัก ลองกดเปิดดูสิ</p>
+</label>
+
+<div id="letter">
+  <div class="card">
+    <h1>ถึง ที่รัก คนน่ารัก,</h1>
+    <!-- แก้ข้อความ -->
+    <p>ขอบคุณที่อยู่ข้างๆ กันเสมอนะ<br>อยู่ด้วยแล้วสบายใจที่สุดเลย<br>รักเธอมากๆ นะ 💗</p>
+    <!-- แก้ชื่อเรา -->
+    <p>รักเสมอ, เค้าเอง</p>
+    <!-- ใส่รูปคู่แทนอีโมจิได้ -->
+    <div class="photo">🧸🎀✨</div>
+    <input type="checkbox" id="hug">
+    <label for="hug" class="btn">กอดหน่อย 🤗</label>
+    <p id="msg">ส่งกอดแน่นๆ ให้แล้วนะค้าบ 🫂</p>
+    <div class="rain"><i style="left:0%;animation-delay:0.0s">💗</i><i style="left:37%;animation-delay:0.25s">💖</i><i style="left:74%;animation-delay:0.5s">💕</i><i style="left:14%;animation-delay:0.75s">✨</i><i style="left:51%;animation-delay:1.0s">💗</i><i style="left:88%;animation-delay:1.25s">💖</i><i style="left:28%;animation-delay:1.5s">💕</i><i style="left:65%;animation-delay:1.75s">✨</i><i style="left:5%;animation-delay:2.0s">💗</i><i style="left:42%;animation-delay:0.0s">💖</i><i style="left:79%;animation-delay:0.25s">💕</i><i style="left:19%;animation-delay:0.5s">✨</i><i style="left:56%;animation-delay:0.75s">💗</i><i style="left:93%;animation-delay:1.0s">💖</i><i style="left:33%;animation-delay:1.25s">💕</i><i style="left:70%;animation-delay:1.5s">✨</i><i style="left:10%;animation-delay:1.75s">💗</i><i style="left:47%;animation-delay:2.0s">💖</i><i style="left:84%;animation-delay:0.0s">💕</i><i style="left:24%;animation-delay:0.25s">✨</i><i style="left:61%;animation-delay:0.5s">💗</i><i style="left:1%;animation-delay:0.75s">💖</i><i style="left:38%;animation-delay:1.0s">💕</i><i style="left:75%;animation-delay:1.25s">✨</i><i style="left:15%;animation-delay:1.5s">💗</i><i style="left:52%;animation-delay:1.75s">💖</i><i style="left:89%;animation-delay:2.0s">💕</i><i style="left:29%;animation-delay:0.0s">✨</i><i style="left:66%;animation-delay:0.25s">💗</i><i style="left:6%;animation-delay:0.5s">💖</i></div>
+  </div>
+</div>
+<div class="rain one"><i style="left:0%;animation-delay:0.0s">💗</i><i style="left:37%;animation-delay:0.25s">💖</i><i style="left:74%;animation-delay:0.5s">💕</i><i style="left:14%;animation-delay:0.75s">✨</i><i style="left:51%;animation-delay:1.0s">💗</i><i style="left:88%;animation-delay:1.25s">💖</i><i style="left:28%;animation-delay:1.5s">💕</i><i style="left:65%;animation-delay:1.75s">✨</i><i style="left:5%;animation-delay:2.0s">💗</i><i style="left:42%;animation-delay:0.0s">💖</i><i style="left:79%;animation-delay:0.25s">💕</i><i style="left:19%;animation-delay:0.5s">✨</i><i style="left:56%;animation-delay:0.75s">💗</i><i style="left:93%;animation-delay:1.0s">💖</i><i style="left:33%;animation-delay:1.25s">💕</i><i style="left:70%;animation-delay:1.5s">✨</i><i style="left:10%;animation-delay:1.75s">💗</i><i style="left:47%;animation-delay:2.0s">💖</i><i style="left:84%;animation-delay:0.0s">💕</i><i style="left:24%;animation-delay:0.25s">✨</i></div>
+</body>
+</html>
