@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>จดหมายถึงเธอ 💌</title>
+<meta name="claude:search" content="A cute Thai love letter page in pastel pink. Tap the envelope to open it, read the letter among floating hearts, and press the hug button. Also a digital love card.">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* 🎨 เปลี่ยนสีทั้งหน้าได้ตรงนี้ */
+:root{
+  color-scheme: light;
+  --bg:#ffe4ec; --dot:#fff6ee; --paper:#fffaf2; --env:#ffb8cb;
+  --env-dark:#f79ab3; --flap:#ffa8bf; --accent:#e85d85; --text:#6b4250;
+}
+/* สีตอนเครื่องใช้โหมดมืด */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ color-scheme: dark; --bg:#3a2430; --dot:#523443; --paper:#4a303d;
+    --env:#c9728c; --env-dark:#b0607a; --flap:#d9819b; --accent:#ff9dba; --text:#ffeaf0; }
+}
+:root[data-theme="dark"]{ color-scheme: dark; --bg:#3a2430; --dot:#523443; --paper:#4a303d;
+    --env:#c9728c; --env-dark:#b0607a; --flap:#d9819b; --accent:#ff9dba; --text:#ffeaf0; }
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Mali',cursive;color:var(--text);
+  background:var(--bg) radial-gradient(var(--dot) 3px,transparent 4px) 0 0/32px 32px;
+  min-height:100vh;min-height:100dvh;
+  display:flex;align-items:center;justify-content:center;
+  padding:24px 16px;overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible{outline:3px dashed var(--accent);outline-offset:6px}
+[hidden]{display:none!important}
+
+/* ---------- หน้าซองจดหมาย ---------- */
+#cover{text-align:center;width:100%;transition:opacity .5s}
+#envelope{
+  position:relative;display:block;width:min(320px,86vw);aspect-ratio:3/2;
+  margin:90px auto 24px;border:0;background:none;perspective:800px;
+  animation:bob 2.4s ease-in-out infinite;
+}
+#envelope span{position:absolute;display:block}
+.back{inset:0;background:var(--env-dark);border-radius:14px}
+.peek{
+  left:7%;right:7%;top:8%;bottom:8%;background:var(--paper);border-radius:8px;
+  font-size:2.2rem;padding-top:14px;z-index:1;
+  transition:transform .9s ease .6s;
+}
+.front{
+  inset:0;background:var(--env);border-radius:14px;z-index:2;
+  clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+}
+.flap{
+  left:0;right:0;top:0;height:60%;background:var(--flap);z-index:3;
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;
+  transition:transform .7s ease, z-index 0s .35s;
+}
+.seal{
+  left:50%;top:58%;translate:-50% -50%;z-index:4;font-size:3rem;
+  transition:opacity .3s,scale .3s;
+}
+.open{animation:none!important}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .seal{opacity:0;scale:1.8}
+.open .peek{transform:translateY(-60%)}
+.hint{font-size:1.15rem;font-weight:600}
+
+/* ---------- แผ่นจดหมาย ---------- */
+#letter{
+  width:min(480px,100%);background:var(--paper);border-radius:22px;
+  border:3px dashed var(--env);outline:10px solid var(--paper);
+  margin:10px;padding:28px 22px;text-align:center;
+  animation:rise .9s ease both;
+}
+h1{font-size:1.45rem;color:var(--accent);text-align:left}
+.msg{margin:16px 0;line-height:2;text-align:left;white-space:pre-line;overflow-wrap:anywhere}
+.sign{text-align:right;font-weight:600}
+.photo{
+  width:min(220px,80%);aspect-ratio:1;margin:22px auto;padding:10px 10px 34px;
+  background:#fff;rotate:-3deg;box-shadow:0 6px 0 var(--env);
+}
+.photo div,.photo img{
+  width:100%;height:100%;object-fit:cover;background:#ffeef3;
+  display:flex;align-items:center;justify-content:center;font-size:3rem;
+}
+#hug{
+  margin-top:12px;padding:12px 34px;font-size:1.2rem;font-weight:700;
+  color:#fff;background:#e85d85;border:0;border-radius:99px;box-shadow:0 6px 0 #b83d63;
+}
+#hug:active{transform:translateY(5px);box-shadow:0 1px 0 #b83d63}
+
+/* ---------- ป๊อปอัปกอด ---------- */
+#popup{
+  position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(80,30,50,.35);
+}
+.box{
+  background:var(--paper);border-radius:28px;padding:28px 24px;text-align:center;
+  max-width:340px;animation:pop .45s cubic-bezier(.3,1.6,.5,1);
+}
+.box p{font-size:1.35rem;font-weight:700;margin:10px 0 16px}
+.box button{border:2px solid var(--accent);background:none;color:var(--accent);
+  border-radius:99px;padding:6px 24px;font-size:1rem}
+
+/* ---------- หัวใจลอย ---------- */
+.heart{position:fixed;pointer-events:none;z-index:20;animation:fly linear forwards}
+
+@keyframes bob{50%{translate:0 -10px}}
+@keyframes rise{from{opacity:0;transform:translateY(80px)}}
+@keyframes pop{from{scale:.4;opacity:0}}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  #envelope,#letter,.box{animation:none}
+  .heart{display:none}
+}
+</style>
+</head>
+<body>
+
+<main id="cover">
+  <button id="envelope" aria-label="เปิดจดหมาย">
+    <span class="back"></span>
+    <span class="peek">🧸💗</span>
+    <span class="front"></span>
+    <span class="flap"></span>
+    <span class="seal">💖</span>
+  </button>
+  <p class="hint">ถึง <span class="to"></span> ลองกดเปิดดูสิ</p>
+</main>
+
+<article id="letter" hidden>
+  <h1>ถึง <span class="to"></span> คนน่ารัก,</h1>
+  <p class="msg" id="message"></p>
+  <p class="sign">รักเสมอ,<br><span id="from"></span></p>
+
+  <!-- 📷 ใส่รูปคู่: ลบ <div>...</div> ข้างล่าง แล้วใช้บรรทัดนี้แทน
+       <img src="couple.jpg" alt="รูปคู่ของเรา">
+       (วางไฟล์ couple.jpg ไว้โฟลเดอร์เดียวกับไฟล์นี้) -->
+  <figure class="photo">
+    <div>🧸🎀✨</div>
+  </figure>
+
+  <button id="hug">กอดหน่อย 🤗</button>
+</article>
+
+<div id="popup" role="dialog" aria-modal="true" hidden>
+  <div class="box">
+    <div style="font-size:3.5rem">🫂💗</div>
+    <p>ส่งกอดแน่นๆ ให้แล้วนะค้าบ</p>
+    <button id="close">รับกอดแล้ว</button>
+  </div>
+</div>
+
+<script>
+// ✏️ แก้ชื่อและข้อความตรงนี้ได้เลย
+const TO = "ที่รัก";        // ชื่อแฟน
+const FROM = "เค้าเอง";    // ชื่อเรา
+const MESSAGE = `ขอบคุณที่อยู่ข้างๆ กันเสมอนะ
+อยู่ด้วยแล้วสบายใจที่สุดเลย
+รักเธอมากๆ นะ 💗`;
+
+const $ = id => document.getElementById(id);
+document.querySelectorAll('.to').forEach(el => el.textContent = TO);
+$('from').textContent = FROM;
+$('message').textContent = MESSAGE;
+
+// สร้างหัวใจ: burst = true คือกระจายจากกลางจอ, false คือลอยขึ้นจากด้านล่าง
+function hearts(count, burst){
+  const icons = ['💗','💖','💕','🩷','✨'];
+  for(let i = 0; i < count; i++){
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = icons[Math.floor(Math.random() * icons.length)];
+    const w = innerWidth, ht = innerHeight;
+    h.style.left = (burst ? w / 2 : Math.random() * w * .95) + 'px';
+    h.style.top = (burst ? ht / 2 : ht) + 'px';
+    h.style.fontSize = 14 + Math.random() * 22 + 'px';
+    h.style.setProperty('--dx', (Math.random() - .5) * (burst ? w * 1.2 : 120) + 'px');
+    h.style.setProperty('--dy', (burst ? (Math.random() - .5) * ht * 1.2 : -ht * (.5 + Math.random() * .6)) + 'px');
+    h.style.setProperty('--r', (Math.random() - .5) * 90 + 'deg');
+    h.style.animationDuration = 1.8 + Math.random() * 2 + 's';
+    h.style.animationDelay = Math.random() * (burst ? .2 : 1.2) + 's';
+    h.style.animationFillMode = 'both';
+    h.addEventListener('animationend', () => h.remove());
+    document.body.appendChild(h);
+  }
+}
+
+// เปิดซอง → กระดาษเลื่อนขึ้น → แสดงจดหมายเต็ม
+$('envelope').addEventListener('click', () => {
+  $('envelope').classList.add('open');
+  $('envelope').disabled = true;
+  hearts(45, false);
+  setTimeout(() => $('cover').style.opacity = 0, 1800);
+  setTimeout(() => { $('cover').hidden = true; $('letter').hidden = false; }, 2300);
+});
+
+// ปุ่มกอด
+$('hug').addEventListener('click', () => {
+  $('popup').hidden = false;
+  $('close').focus();
+  hearts(80, true);
+});
+$('close').addEventListener('click', () => {
+  $('popup').hidden = true;
+  $('hug').focus();
+});
+</script>
+</body>
+</html>
